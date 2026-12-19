@@ -1,0 +1,16 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+    <h1>My Tasks</h1>
+    {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    <a href="{% url 'tasks:task_detail' task.pk %}">{{ task.title }}</a> 
+                    - {% if task.completed %}Done{% else %}Pending{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tasks found. Start by adding a new one!</p>
+    {% endif %}
+{% endblock %}
